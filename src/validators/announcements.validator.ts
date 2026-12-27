@@ -87,11 +87,9 @@ export const createAnnouncementSchema = z.object({
     .positive('Price must be greater than 0')
     .openapi({ example: 8000 }),
   category: z
-    .string()
-    .trim()
-    .min(1, 'Category is required')
-    .max(50, 'Category must be at most 50 characters')
-    .openapi({ example: 'sale' }),
+    .enum(['sale', 'service', 'job', 'other'], {
+      message: 'Category must be one of: sale, service, job, other',
+    }),
 });
 
 registry.registerPath({
@@ -152,8 +150,6 @@ registry.registerPath({
 });
 
 
-
-// DELETE /announcements/{id}
 registry.registerPath({
   method: 'delete',
   path: '/announcements/{id}',
