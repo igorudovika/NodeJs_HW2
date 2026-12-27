@@ -25,7 +25,6 @@ model User {
   @@map("users")
 }
 
-// Модель для хранения refresh-токенов
 model RefreshToken {
   id        Int      @id @default(autoincrement())
   token     String   @unique

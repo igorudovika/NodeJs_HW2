@@ -22,7 +22,6 @@ const announcementSelect = {
 
 
 export const getAnnouncements = async (req: Request, res: Response) => {
-  // В Express 5 req.query доступний тільки для читання, тому валідуємо через safeParse без перезапису req.query
   const parsed = getAnnouncementsQuerySchema.safeParse(req.query);
   if (!parsed.success) {
     return res.status(400).json({
@@ -38,7 +37,6 @@ export const getAnnouncements = async (req: Request, res: Response) => {
   const perPage = 10;
   const skip = (page - 1) * perPage;
 
-  // Спільний об'єкт where для findMany та count
   const where = search
     ? {
         title: {
@@ -135,7 +133,6 @@ export const getAnnouncementById = async (req: Request, res: Response) => {
   return res.status(200).json(announcement);
 };
 
-// POST /announcements
 export const createAnnouncement = async (req: Request, res: Response) => {
   const { title, description, price, category } = req.body;
   const userId = req.user!.sub;
@@ -154,7 +151,6 @@ export const createAnnouncement = async (req: Request, res: Response) => {
   return res.status(201).json(announcement);
 };
 
-// PATCH /announcements/:id
 export const updateAnnouncement = async (req: Request, res: Response) => {
   const parsed = announcementIdParamSchema.safeParse(req.params);
   if (!parsed.success) {
@@ -170,7 +166,6 @@ export const updateAnnouncement = async (req: Request, res: Response) => {
   const { id } = parsed.data;
   const userId = req.user!.sub;
 
-  // 1. Знаходимо оголошення та перевіряємо існування і ownership
   const existing = await prisma.announcement.findUnique({
     where: { id },
     select: { userId: true },
@@ -187,7 +182,6 @@ export const updateAnnouncement = async (req: Request, res: Response) => {
     });
   }
 
-  // 2. Оновлюємо тільки передані поля
   const updated = await prisma.announcement.update({
     where: { id },
     data: req.body,
@@ -197,7 +191,6 @@ export const updateAnnouncement = async (req: Request, res: Response) => {
   return res.status(200).json(updated);
 };
 
-// DELETE /announcements/:id
 export const deleteAnnouncement = async (req: Request, res: Response) => {
   const parsed = announcementIdParamSchema.safeParse(req.params);
   if (!parsed.success) {
@@ -212,7 +205,6 @@ export const deleteAnnouncement = async (req: Request, res: Response) => {
 
   const { id } = parsed.data;
   const userId = req.user!.sub;
-// 1. Знаходимо оголошення та перевіряємо існування і ownership
   const existing = await prisma.announcement.findUnique({
     where: { id },
     select: { userId: true },
@@ -230,7 +222,6 @@ export const deleteAnnouncement = async (req: Request, res: Response) => {
     });
   }
 
-  // 2. Видаляємо та повертаємо 204 без тіла відповіді
   await prisma.announcement.delete({
     where: { id },
   });

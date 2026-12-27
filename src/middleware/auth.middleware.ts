@@ -3,7 +3,6 @@ import jwt from 'jsonwebtoken';
 
 const JWT_SECRET = process.env.JWT_SECRET!;
 
-// Розширюємо стандартний тип Request в Express, щоб додати поле userId
 declare global {
   namespace Express {
     interface Request {
@@ -40,8 +39,6 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
     }
 
     req.user = {sub: Number(decoded.sub)};
-//    req.user = { sub: userId };
-//    req.userId = userId; 
     next();
   } catch {
     return res.status(401).json({

@@ -189,11 +189,8 @@ export const refresh = async (req: Request, res: Response) => {
   });
 };
 
-// POST /auth/logout
 export const logout = async (req: Request, res: Response) => {
   const userId = req.user!.sub;
-
-  // Видаляємо всі refresh-токени поточного користувача (не впаде, якщо їх вже немає)
   await prisma.refreshToken.deleteMany({
     where: { userId },
   });
@@ -201,7 +198,6 @@ export const logout = async (req: Request, res: Response) => {
   return res.status(204).send();
 };
 
-// GET /auth/me
 export const getMe = async (req: Request, res: Response) => {
   const userId = req.user!.sub;
 
