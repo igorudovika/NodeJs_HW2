@@ -73,8 +73,8 @@ export const createAnnouncementSchema = z.object({
   title: z
     .string()
     .trim()
-    .min(3, 'Title must be at least 3 characters')
-    .max(100, 'Title must be at most 100 characters')
+    .min(5, 'Title must be at least 5 characters')
+    .max(50, 'Title must be at most 50 characters')
     .openapi({ example: 'Продам велосипед' }),
   description: z
     .string()
